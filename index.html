@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaCont | Inteligência para o seu negócio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --green:#014631;
+  --green-light:#0d6549;
+  --dark:#202724;
+  --cream:#f2f3ee;
+  --white:#fff;
+  --gold:#c4a36b;
+  --gray:#77817a;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',sans-serif;
+  color:var(--dark);
+  background:#fff;
+  overflow-x:hidden;
+}
+body.loading{overflow:hidden}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.container{width:min(1240px,90%);margin:auto}
+
+/* ENTRADA ANIMADA */
+
+.intro-screen{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  background:var(--green);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  animation:introOut 1s ease 2.1s forwards;
+}
+
+.intro-logo{
+  font-family:'Manrope',sans-serif;
+  color:white;
+  font-size:clamp(42px,7vw,72px);
+  font-weight:800;
+  letter-spacing:-5px;
+  overflow:hidden;
+  animation:logoEnter .9s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.intro-logo span{color:#b9cdbd}
+
+.intro-line{
+  width:0;
+  height:2px;
+  background:var(--gold);
+  margin-top:20px;
+  animation:lineEnter 1s ease .55s forwards;
+}
+
+.intro-caption{
+  color:#d2dfd5;
+  font-size:10px;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  margin-top:18px;
+  opacity:0;
+  animation:fadeUp .7s ease .75s forwards;
+}
+
+@keyframes logoEnter{
+  from{opacity:0;transform:translateY(35px);filter:blur(8px)}
+  to{opacity:1;transform:translateY(0);filter:blur(0)}
+}
+@keyframes lineEnter{to{width:120px}}
+@keyframes introOut{
+  to{opacity:0;visibility:hidden;transform:translateY(-20px);pointer-events:none}
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(15px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* HEADER */
+
+header{
+  height:82px;
+  position:absolute;
+  top:0;left:0;right:0;
+  z-index:100;
+  color:#fff;
+  border-bottom:1px solid rgba(255,255,255,.2);
+}
+
+.nav{
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo{
+  font-family:'Manrope',sans-serif;
+  font-size:28px;
+  font-weight:800;
+  letter-spacing:-2px;
+  color:white;
+}
+.logo span{color:#b9cdbd}
+
+.nav-links{
+  display:flex;
+  gap:35px;
+  align-items:center;
+  font-size:12px;
+  font-weight:600;
+}
+
+.nav-links a{
+  color:rgba(255,255,255,.86);
+  transition:.3s;
+}
+.nav-links a:hover{color:#c5d8c9}
+
+.nav-contact{
+  border:1px solid rgba(255,255,255,.65);
+  padding:13px 19px;
+  font-size:11px;
+  font-weight:700;
+  transition:.3s;
+}
+.nav-contact:hover{
+  background:white;
+  color:var(--green);
+}
+
+.menu-toggle{
+  display:none;
+  color:white;
+  background:none;
+  border:0;
+  font-size:28px;
+  cursor:pointer;
+}
+
+/* HERO — PRIMEIRA TELA */
+
+.hero{
+  min-height:720px;
+  height:100vh;
+  max-height:900px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+  background:#17251e;
+  color:white;
+}
+
+.hero-background{
+  position:absolute;
+  inset:0;
+}
+
+.hero-background img{
+  object-position:center 42%;
+  animation:heroZoom 12s ease-out both;
+}
+
+@keyframes heroZoom{
+  from{transform:scale(1.13)}
+  to{transform:scale(1)}
+}
+
+.hero-overlay{
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(90deg,rgba(10,29,21,.93) 0%,rgba(10,29,21,.79) 38%,rgba(10,29,21,.27) 75%,rgba(10,29,21,.12) 100%),
+    linear-gradient(0deg,rgba(9,26,18,.52),transparent 45%);
+}
+
+.hero-content{
+  position:relative;
+  z-index:2;
+  width:min(1240px,90%);
+  margin:75px auto 0;
+}
+
+.hero-kicker{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  color:#d0dfd3;
+  text-transform:uppercase;
+  font-size:10px;
+  letter-spacing:3px;
+  font-weight:700;
+  margin-bottom:27px;
+  opacity:0;
+  animation:fadeUp .8s ease 2.45s forwards;
+}
+
+.hero-kicker:before{
+  content:"";
+  width:34px;
+  height:1px;
+  background:var(--gold);
+}
+
+.hero h1{
+  font-family:'Manrope',sans-serif;
+  font-size:clamp(54px,7.1vw,94px);
+  line-height:.99;
+  letter-spacing:-5px;
+  font-weight:700;
+  max-width:780px;
+  opacity:0;
+  animation:fadeUp .9s ease 2.65s forwards;
+}
+
+.hero h1 span{
+  color:#bcd1c1;
+  display:block;
+}
+
+.hero-description{
+  font-size:15px;
+  line-height:1.8;
+  color:#e0e8e1;
+  max-width:470px;
+  margin-top:28px;
+  opacity:0;
+  animation:fadeUp .8s ease 2.85s forwards;
+}
+
+.hero-actions{
+  display:flex;
+  align-items:center;
+  gap:28px;
+  margin-top:34px;
+  opacity:0;
+  animation:fadeUp .8s ease 3s forwards;
+}
+
+.btn-main{
+  background:#c0d2c4;
+  color:#173b2b;
+  padding:17px 24px;
+  display:inline-flex;
+  align-items:center;
+  gap:25px;
+  font-size:12px;
+  font-weight:800;
+  transition:.3s;
+}
+.btn-main:hover{
+  background:#fff;
+  transform:translateY(-4px);
+}
+.btn-main span{font-size:18px}
+
+.btn-ghost{
+  color:white;
+  font-size:12px;
+  border-bottom:1px solid rgba(255,255,255,.65);
+  padding-bottom:7px;
+}
+
+.hero-side-note{
+  position:absolute;
+  z-index:2;
+  right:5%;
+  bottom:60px;
+  display:flex;
+  align-items:center;
+  gap:15px;
+  color:white;
+  font-size:10px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  writing-mode:vertical-rl;
+}
+
+.hero-side-note:after{
+  content:"";
+  height:65px;
+  width:1px;
+  background:#c0d2c4;
+}
+
+.hero-bottom{
+  position:absolute;
+  bottom:0;
+  left:0;
+  right:0;
+  z-index:3;
+  border-top:1px solid rgba(255,255,255,.25);
+  padding:20px 0;
+}
+
+.hero-bottom-inner{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:#e1e9e2;
+  font-size:11px;
+}
+
+.hero-bottom-item{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.hero-bottom-item b{
+  color:#c0d2c4;
+  font-size:18px;
+  font-weight:400;
+}
+
+/* ELEMENTO ANIMADO — ÓRBITAS DE GESTÃO */
+
+.motion-panel{
+  min-height:218px;
+  padding:34px 0;
+  background:var(--green);
+  color:#fff;
+  overflow:hidden;
+  position:relative;
+  isolation:isolate;
+}
+
+.motion-panel:before{
+  content:"";
+  position:absolute;
+  width:460px;
+  height:460px;
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:50%;
+  right:7%;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:-1;
+}
+
+.motion-panel-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:40px;
+  min-height:150px;
+}
+
+.motion-copy{
+  max-width:530px;
+  position:relative;
+  z-index:2;
+}
+
+.motion-eyebrow{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  color:#c3d8c8;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:2.5px;
+  text-transform:uppercase;
+  margin-bottom:13px;
+}
+
+.motion-eyebrow:before{
+  content:"";
+  width:25px;
+  height:1px;
+  background:var(--gold);
+}
+
+.motion-copy h2{
+  font-family:'Manrope',sans-serif;
+  font-size:clamp(22px,3vw,34px);
+  line-height:1.18;
+  letter-spacing:-1.2px;
+  font-weight:600;
+}
+
+.motion-copy h2 span{color:#bfd3c4}
+
+.motion-copy p{
+  margin-top:10px;
+  color:#d1dfd5;
+  font-size:11px;
+  line-height:1.7;
+}
+
+.orbit-scene{
+  width:210px;
+  height:170px;
+  flex:0 0 210px;
+  position:relative;
+  display:grid;
+  place-items:center;
+  margin-right:7%;
+}
+
+.orbit-ring{
+  position:absolute;
+  width:145px;
+  height:145px;
+  border:1px solid rgba(224,239,226,.48);
+  border-radius:50%;
+  animation:orbitRotate 18s linear infinite;
+}
+
+.orbit-ring.ring-two{
+  width:108px;
+  height:108px;
+  border-color:rgba(196,163,107,.8);
+  border-style:dashed;
+  animation:orbitRotateReverse 13s linear infinite;
+}
+
+.orbit-ring.ring-three{
+  width:174px;
+  height:74px;
+  border-color:rgba(224,239,226,.28);
+  transform:rotate(-32deg);
+  animation:orbitTilt 9s ease-in-out infinite alternate;
+}
+
+.orbit-core{
+  width:66px;
+  height:66px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:#c2d5c6;
+  color:var(--green);
+  font-family:'Manrope',sans-serif;
+  font-size:22px;
+  font-weight:800;
+  letter-spacing:-2px;
+  box-shadow:0 0 0 9px rgba(194,213,198,.08),0 0 35px rgba(194,213,198,.2);
+  animation:corePulse 3.2s ease-in-out infinite;
+  z-index:2;
+}
+
+.orbit-dot{
+  position:absolute;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:var(--gold);
+  box-shadow:0 0 16px rgba(196,163,107,.55);
+}
+
+.orbit-dot.dot-one{top:12px;left:96px}
+.orbit-dot.dot-two{right:12px;bottom:48px;width:7px;height:7px;background:#d5e4d8}
+.orbit-dot.dot-three{left:22px;bottom:28px;width:6px;height:6px;background:#d5e4d8}
+
+@keyframes orbitRotate{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+@keyframes orbitRotateReverse{
+  from{transform:rotate(360deg)}
+  to{transform:rotate(0deg)}
+}
+@keyframes orbitTilt{
+  from{transform:rotate(-38deg) scale(.96)}
+  to{transform:rotate(-25deg) scale(1.04)}
+}
+@keyframes corePulse{
+  0%,100%{transform:scale(1);box-shadow:0 0 0 9px rgba(194,213,198,.08),0 0 35px rgba(194,213,198,.2)}
+  50%{transform:scale(1.07);box-shadow:0 0 0 15px rgba(194,213,198,.04),0 0 48px rgba(194,213,198,.3)}
+}
+
+/* MANIFESTO */
+
+.manifesto{
+  padding:105px 0 95px;
+  background:var(--cream);
+}
+
+.manifesto-layout{
+  display:grid;
+  grid-template-columns:.82fr 1.18fr;
+  gap:75px;
+  align-items:center;
+}
+
+.label{
+  color:var(--green-light);
+  text-transform:uppercase;
+  letter-spacing:2.5px;
+  font-size:10px;
+  font-weight:800;
+  margin-bottom:20px;
+}
+
+.manifesto h2,
+.section-heading{
+  font-family:'Manrope',sans-serif;
+  font-size:clamp(42px,5vw,65px);
+  letter-spacing:-3px;
+  line-height:1.04;
+  font-weight:700;
+}
+
+.manifesto h2 span,
+.section-heading span{color:var(--green-light)}
+
+.manifesto-copy p{
+  font-size:14px;
+  line-height:1.9;
+  color:#68736b;
+  margin:27px 0;
+  max-width:420px;
+}
+
+.line-link{
+  display:inline-flex;
+  align-items:center;
+  gap:25px;
+  color:var(--green);
+  font-size:12px;
+  font-weight:800;
+  border-bottom:1px solid #9bad9f;
+  padding-bottom:10px;
+}
+.line-link span{font-size:18px}
+
+.manifesto-images{
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  grid-template-rows:220px 220px;
+  gap:13px;
+  position:relative;
+}
+
+.manifesto-images figure{
+  overflow:hidden;
+  position:relative;
+  background:#dce4dc;
+}
+
+.manifesto-images figure:first-child{
+  grid-row:1 / 3;
+}
+
+.manifesto-images img{
+  transition:transform .8s;
+}
+.manifesto-images figure:hover img{transform:scale(1.06)}
+
+.image-label{
+  position:absolute;
+  bottom:0;
+  left:0;
+  right:0;
+  padding:45px 18px 17px;
+  color:white;
+  font-size:11px;
+  font-weight:700;
+  background:linear-gradient(transparent,rgba(0,0,0,.6));
+}
+
+/* BLOCO DE SERVIÇOS */
+
+.services{
+  padding:100px 0;
+  background:#fff;
+}
+
+.services-top{
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  gap:30px;
+  margin-bottom:48px;
+}
+
+.services-top p{
+  max-width:390px;
+  font-size:13px;
+  color:var(--gray);
+  line-height:1.9;
+}
+
+.services-layout{
+  display:grid;
+  grid-template-columns:1.02fr .98fr;
+  gap:55px;
+}
+
+.services-image{
+  position:relative;
+  height:550px;
+  overflow:hidden;
+  background:#dce3dc;
+}
+.services-image img{
+  transition:transform .8s;
+}
+.services-image:hover img{transform:scale(1.04)}
+
+.services-image:after{
+  content:"";
+  position:absolute;
+  inset:45% 0 0;
+  background:linear-gradient(transparent,rgba(0,0,0,.55));
+}
+
+.services-image-caption{
+  position:absolute;
+  z-index:2;
+  left:28px;
+  bottom:27px;
+  color:#fff;
+}
+.services-image-caption strong{
+  display:block;
+  font-family:'Manrope',sans-serif;
+  font-size:24px;
+  margin-bottom:5px;
+}
+.services-image-caption span{
+  font-size:11px;
+  color:#e0e9e1;
+}
+
+.service-list{
+  border-top:1px solid #dce2dc;
+}
+
+.service-item{
+  border-bottom:1px solid #dce2dc;
+}
+
+.service-button{
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:23px 0;
+  background:none;
+  border:0;
+  cursor:pointer;
+  text-align:left;
+  color:var(--dark);
+}
+
+.service-title{
+  display:flex;
+  align-items:center;
+  gap:17px;
+  font-family:'Manrope',sans-serif;
+  font-size:18px;
+  font-weight:700;
+}
+.service-title small{
+  font-family:'DM Sans',sans-serif;
+  font-size:10px;
+  color:#9ca79e;
+  font-weight:600;
+}
+.service-plus{
+  height:30px;
+  width:30px;
+  border:1px solid #cbd5cc;
+  color:var(--green);
+  display:grid;
+  place-items:center;
+  font-size:20px;
+  transition:.3s;
+  flex-shrink:0;
+}
+.service-item.active .service-plus{
+  background:var(--green);
+  color:white;
+  transform:rotate(45deg);
+}
+.service-description{
+  display:none;
+  padding:0 45px 23px 38px;
+  font-size:12px;
+  line-height:1.9;
+  color:#788179;
+}
+.service-item.active .service-description{display:block}
+
+/* SEÇÃO DE PESSOAS */
+
+.people{
+  padding:90px 0;
+  background:var(--green);
+  color:#fff;
+  overflow:hidden;
+}
+
+.people-layout{
+  display:grid;
+  grid-template-columns:.88fr 1.12fr;
+  gap:65px;
+  align-items:center;
+}
+
+.people .label{color:#c2d6c7}
+
+.people h2{
+  font-family:'Manrope',sans-serif;
+  font-size:clamp(42px,5vw,62px);
+  line-height:1.04;
+  letter-spacing:-3px;
+  margin-bottom:25px;
+}
+
+.people h2 span{color:#bfd3c3}
+
+.people-copy>p{
+  font-size:14px;
+  line-height:1.9;
+  color:#d2dfd5;
+  max-width:440px;
+}
+
+.people-stats{
+  display:flex;
+  gap:35px;
+  margin-top:37px;
+}
+.people-stat strong{
+  display:block;
+  font-family:'Manrope',sans-serif;
+  font-size:32px;
+  color:#c4d8c9;
+}
+.people-stat span{
+  font-size:10px;
+  color:#d2dfd5;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+
+.people-visual{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:230px 190px;
+  gap:12px;
+}
+.people-visual figure{
+  overflow:hidden;
+  background:#416b56;
+  position:relative;
+}
+.people-visual figure:first-child{grid-column:1 / 3}
+.people-visual img{transition:transform .8s}
+.people-visual figure:hover img{transform:scale(1.06)}
+
+/* FRASE DE IMPACTO */
+
+.statement{
+  padding:95px 0;
+  background:#f2f3ee;
+  text-align:center;
+  overflow:hidden;
+}
+
+.statement .label{margin-bottom:23px}
+
+.statement h2{
+  font-family:'Manrope',sans-serif;
+  font-size:clamp(34px,5.6vw,72px);
+  line-height:1.12;
+  letter-spacing:-3px;
+  max-width:950px;
+  margin:auto;
+}
+.statement h2 span{color:var(--green-light)}
+
+.statement p{
+  color:#788179;
+  font-size:13px;
+  margin-top:22px;
+}
+
+/* DIFERENCIAIS */
+
+.differentials{
+  padding:95px 0;
+  background:white;
+}
+
+.diff-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:25px;
+  margin-bottom:42px;
+}
+
+.diff-heading p{
+  max-width:350px;
+  font-size:13px;
+  color:var(--gray);
+  line-height:1.8;
+}
+
+.diff-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+
+.diff-card{
+  padding:31px 27px;
+  min-height:210px;
+  background:#f3f5f1;
+  position:relative;
+  overflow:hidden;
+  transition:.35s;
+}
+.diff-card:after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:0;
+  height:3px;
+  width:0;
+  background:var(--green);
+  transition:.4s;
+}
+.diff-card:hover{
+  transform:translateY(-7px);
+  background:#e9efe9;
+}
+.diff-card:hover:after{width:100%}
+
+.diff-icon{
+  font-size:25px;
+  color:var(--green-light);
+  margin-bottom:24px;
+}
+.diff-card h3{
+  font-family:'Manrope',sans-serif;
+  font-size:17px;
+  margin-bottom:10px;
+}
+.diff-card p{
+  font-size:12px;
+  line-height:1.8;
+  color:#758078;
+}
+
+/* CONTATO */
+
+.contact{
+  min-height:500px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  background:var(--dark);
+  color:#fff;
+}
+
+.contact-copy{
+  padding:80px max(5vw,calc((100vw - 1240px)/2));
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.contact-copy .label{color:#b8cdbd}
+
+.contact h2{
+  font-family:'Manrope',sans-serif;
+  font-size:clamp(42px,5vw,65px);
+  line-height:1.04;
+  letter-spacing:-3px;
+  margin-bottom:22px;
+}
+
+.contact h2 span{color:#b9d0bf}
+
+.contact-copy p{
+  font-size:14px;
+  color:#d0d9d1;
+  line-height:1.9;
+  max-width:430px;
+  margin-bottom:30px;
+}
+
+.contact-photo{
+  position:relative;
+  min-height:500px;
+  overflow:hidden;
+}
+.contact-photo img{transition:transform 1s}
+.contact-photo:hover img{transform:scale(1.04)}
+.contact-photo:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,rgba(32,39,36,.2),transparent 50%);
+}
+
+.contact-button{
+  background:#bfd3c4;
+  color:#173d2c;
+  padding:17px 23px;
+  display:inline-flex;
+  align-items:center;
+  gap:25px;
+  width:max-content;
+  font-size:12px;
+  font-weight:800;
+  transition:.3s;
+}
+.contact-button:hover{
+  background:white;
+  transform:translateY(-4px);
+}
+
+/* FOOTER */
+
+footer{
+  padding:27px 0;
+  background:#171e1a;
+  color:#aeb8b0;
+}
+.footer-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  font-size:10px;
+}
+.footer-logo{
+  color:white;
+  font-family:'Manrope',sans-serif;
+  font-weight:800;
+  font-size:23px;
+  letter-spacing:-1.5px;
+}
+.footer-logo span{color:#a9c3af}
+
+/* ANIMAÇÕES DE SCROLL */
+
+.reveal{
+  opacity:0;
+  transform:translateY(35px);
+  transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);
+}
+.reveal.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+.reveal-delay-1{transition-delay:.12s}
+.reveal-delay-2{transition-delay:.24s}
+.reveal-delay-3{transition-delay:.36s}
+
+/* ELEMENTO FLUTUANTE */
+
+.floating-note{
+  position:fixed;
+  right:22px;
+  bottom:22px;
+  z-index:90;
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  background:var(--green);
+  color:#fff;
+  display:grid;
+  place-items:center;
+  font-size:20px;
+  box-shadow:0 7px 25px rgba(0,0,0,.18);
+  transition:.3s;
+  animation:float 3s ease-in-out infinite;
+}
+.floating-note:hover{
+  transform:scale(1.1);
+  background:var(--green-light);
+}
+@keyframes float{
+  0%,100%{translate:0 0}
+  50%{translate:0 -8px}
+}
+
+/* RESPONSIVO */
+
+@media(max-width:900px){
+  .hero h1{font-size:72px}
+  .manifesto-layout,.people-layout{gap:35px}
+  .services-layout{gap:30px}
+  .services-image{height:500px}
+  .contact-copy{padding:65px 5%}
+  .motion-panel-inner{gap:20px}
+  .orbit-scene{margin-right:0}
+}
+
+@media(max-width:700px){
+  header{height:70px}
+  .menu-toggle{display:block}
+  .nav-links{
+    display:none;
+    position:absolute;
+    top:70px;
+    left:0;right:0;
+    padding:25px 5%;
+    background:var(--green);
+    flex-direction:column;
+    align-items:flex-start;
+    gap:22px;
+  }
+  .nav-links.open{display:flex}
+  .nav-contact{display:none}
+
+  .hero{
+    height:auto;
+    min-height:780px;
+    max-height:none;
+    align-items:flex-start;
+  }
+  .hero-background img{object-position:58% center}
+  .hero-overlay{
+    background:linear-gradient(90deg,rgba(10,29,21,.88),rgba(10,29,21,.48)),
+               linear-gradient(0deg,rgba(9,26,18,.8),transparent 70%);
+  }
+  .hero-content{
+    margin-top:190px;
+    padding-bottom:160px;
+  }
+  .hero h1{
+    font-size:clamp(49px,12vw,70px);
+    letter-spacing:-3px;
+  }
+  .hero-description{font-size:14px}
+  .hero-side-note{display:none}
+  .hero-bottom-inner{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+  }
+  .hero-bottom-item{font-size:10px}
+
+  .manifesto,.services,.people,.differentials{padding:65px 0}
+  .manifesto-layout,.people-layout,.services-layout{grid-template-columns:1fr}
+  .manifesto-layout{gap:35px}
+  .manifesto-images{
+    grid-template-rows:180px 180px;
+  }
+  .services-top,.diff-heading{
+    display:block;
+  }
+  .services-top p,.diff-heading p{margin-top:17px}
+  .services-layout{gap:28px}
+  .services-image{height:350px}
+  .people-layout{gap:35px}
+  .people-visual{grid-template-rows:190px 145px}
+  .motion-panel{padding:38px 0}
+  .motion-panel-inner{align-items:flex-start;flex-direction:column;gap:12px}
+  .orbit-scene{align-self:center;width:190px;height:145px;flex-basis:145px}
+  .orbit-ring{width:125px;height:125px}
+  .orbit-ring.ring-two{width:94px;height:94px}
+  .orbit-ring.ring-three{width:150px;height:64px}
+  .orbit-dot.dot-one{top:3px;left:88px}
+  .people-stats{gap:25px}
+  .statement{padding:70px 0}
+  .diff-grid{grid-template-columns:1fr 1fr}
+  .diff-card{padding:23px 18px;min-height:195px}
+  .contact{grid-template-columns:1fr}
+  .contact-copy{padding:65px 6%}
+  .contact-photo{height:330px;min-height:330px}
+  .footer-inner{
+    flex-direction:column;
+    text-align:center;
+  }
+}
+
+@media(max-width:430px){
+  .hero{min-height:750px}
+  .hero-content{margin-top:165px}
+  .hero h1{font-size:48px}
+  .hero-actions{gap:18px;flex-wrap:wrap}
+  .hero-bottom{padding:16px 0}
+  .hero-bottom-item{font-size:9px}
+  .manifesto-images{grid-template-rows:150px 150px}
+  .people-visual{grid-template-rows:155px 120px}
+  .people-stats{gap:18px}
+  .people-stat strong{font-size:27px}
+  .diff-grid{grid-template-columns:1fr}
+  .diff-card{min-height:150px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+    transition-duration:.01ms!important;
+  }
+}
+</style>
+</head>
+
+<body class="loading">
+
+<!-- TELA DE ENTRADA -->
+
+<div class="intro-screen" id="introScreen">
+  <div class="intro-logo">nova<span>cont.</span></div>
+  <div class="intro-line"></div>
+  <div class="intro-caption">Contabilidade com visão de futuro</div>
+</div>
+
+<!-- CABEÇALHO -->
+
+<header>
+  <div class="container nav">
+    <a href="#inicio" class="logo">nova<span>cont.</span></a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#inicio">Início</a>
+      <a href="#sobre">A NovaCont</a>
+      <a href="#servicos">Soluções</a>
+      <a href="#diferenciais">Diferenciais</a>
+      <a href="#contato">Contato</a>
+    </nav>
+
+    <a href="#contato" class="nav-contact">Vamos conversar ↗</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+  </div>
+</header>
+
+<main>
+
+<!-- ABERTURA -->
+
+<section class="hero" id="inicio">
+  <div class="hero-background">
+    <img
+      src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=2200&q=90"
+      alt="Equipe de profissionais e empresários reunidos em um ambiente de trabalho colaborativo"
+      fetchpriority="high"
+      onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=2200&q=90';"
+    >
+  </div>
+
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <div class="hero-kicker">Contabilidade que acompanha seu crescimento</div>
+
+    <h1>
+      O seu negócio
+      <span>merece ir além.</span>
+    </h1>
+
+    <p class="hero-description">
+      Uma nova forma de olhar para a contabilidade: mais próxima das pessoas, conectada à gestão e preparada para os próximos passos da sua empresa.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#contato" class="btn-main">
+        Descubra a NovaCont <span>↗</span>
+      </a>
+      <a href="#sobre" class="btn-ghost">Conheça nosso jeito de trabalhar</a>
+    </div>
+  </div>
+
+  <div class="hero-side-note">Estratégia · Gestão · Crescimento</div>
+
+  <div class="hero-bottom">
+    <div class="container hero-bottom-inner">
+      <div class="hero-bottom-item"><b>✳</b> Contabilidade consultiva</div>
+      <div class="hero-bottom-item"><b>↗</b> Visão empresarial</div>
+      <div class="hero-bottom-item"><b>◈</b> Gestão organizada</div>
+      <div class="hero-bottom-item"><b>◎</b> Relações próximas</div>
+    </div>
+  </div>
+</section>
+
+<!-- ELEMENTO VISUAL ANIMADO -->
+
+<section class="motion-panel" aria-label="Visão integrada da NovaCont">
+  <div class="container motion-panel-inner">
+    <div class="motion-copy">
+      <div class="motion-eyebrow">Além dos números</div>
+      <h2>Gestão conectada a uma visão <span>que movimenta negócios.</span></h2>
+      <p>Contabilidade, estratégia e pessoas trabalhando na mesma direção.</p>
+    </div>
+
+    <div class="orbit-scene" aria-hidden="true">
+      <div class="orbit-ring"></div>
+      <div class="orbit-ring ring-two"></div>
+      <div class="orbit-ring ring-three"></div>
+      <div class="orbit-core">NC</div>
+      <i class="orbit-dot dot-one"></i>
+      <i class="orbit-dot dot-two"></i>
+      <i class="orbit-dot dot-three"></i>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+
+<section class="manifesto" id="sobre">
+  <div class="container manifesto-layout">
+
+    <div class="manifesto-copy reveal">
+      <div class="label">O que existe por trás de cada empresa</div>
+
+      <h2>
+        Pessoas.<br>
+        Ideias.<br>
+        <span>Conquistas.</span>
+      </h2>
+
+      <p>
+        Empresas são feitas de pessoas que planejam, trabalham e constroem todos os dias. A NovaCont entende essa realidade e transforma a contabilidade em uma aliada da gestão.
+      </p>
+
+      <a href="#servicos" class="line-link">Conheça nossas soluções <span>↗</span></a>
+    </div>
+
+    <div class="manifesto-images reveal reveal-delay-1">
+      <figure>
+        <img
+          src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1000&q=90"
+          alt="Empresária sorrindo em ambiente profissional"
+          loading="lazy"
+          onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=1000&q=90';"
+        >
+        <div class="image-label">Liderança com propósito</div>
+      </figure>
+
+      <figure>
+        <img
+          src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=800&q=90"
+          alt="Empresário sorrindo em retrato profissional"
+          loading="lazy"
+          onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=90';"
+        >
+      </figure>
+
+      <figure>
+        <img
+          src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=800&q=90"
+          alt="Profissionais conversando e trabalhando em equipe"
+          loading="lazy"
+          onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=800&q=90';"
+        >
+      </figure>
+    </div>
+
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+
+<section class="services" id="servicos">
+  <div class="container">
+
+    <div class="services-top reveal">
+      <div>
+        <div class="label">Soluções para sua empresa</div>
+        <h2 class="section-heading">Tudo conectado.<br><span>Um só objetivo.</span></h2>
+      </div>
+
+      <p>
+        Cuidamos das diferentes áreas da contabilidade para que você tenha mais organização, tranquilidade e informação na condução do seu negócio.
+      </p>
+    </div>
+
+    <div class="services-layout">
+
+      <div class="services-image reveal">
+        <img
+          src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1200&q=90"
+          alt="Empresários sorrindo e analisando informações em uma reunião"
+          loading="lazy"
+          onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&w=1200&q=90';"
+        >
+        <div class="services-image-caption">
+          <strong>Mais clareza para decidir.</strong>
+          <span>Informação que faz diferença na gestão.</span>
+        </div>
+      </div>
+
+      <div class="service-list reveal reveal-delay-1">
+
+        <div class="service-item active">
+          <button class="service-button">
+            <span class="service-title"><small>01 /</small> Contabilidade</span>
+            <span class="service-plus">+</span>
+          </button>
+          <div class="service-description">
+            Escrituração, demonstrações contábeis, análise de resultados e informações para apoiar a gestão financeira e empresarial.
+          </div>
+        </div>
+
+        <div class="service-item">
+          <button class="service-button">
+            <span class="service-title"><small>02 /</small> Fiscal e tributário</span>
+            <span class="service-plus">+</span>
+          </button>
+          <div class="service-description">
+            Apuração de tributos, obrigações acessórias, análise de documentos fiscais e acompanhamento das mudanças na legislação.
+          </div>
+        </div>
+
+        <div class="service-item">
+          <button class="service-button">
+            <span class="service-title"><small>03 /</small> Departamento pessoal</span>
+            <span class="service-plus">+</span>
+          </button>
+          <div class="service-description">
+            Folha de pagamento, admissões, rescisões, férias, encargos e demais rotinas trabalhistas da empresa.
+          </div>
+        </div>
+
+        <div class="service-item">
+          <button class="service-button">
+            <span class="service-title"><small>04 /</small> Societário</span>
+            <span class="service-plus">+</span>
+          </button>
+          <div class="service-description">
+            Abertura, alteração, regularização e encerramento de empresas, além de suporte aos processos societários.
+          </div>
+        </div>
+
+        <div class="service-item">
+          <button class="service-button">
+            <span class="service-title"><small>05 /</small> Consultoria empresarial</span>
+            <span class="service-plus">+</span>
+          </button>
+          <div class="service-description">
+            Apoio na interpretação dos números, planejamento e organização das informações que orientam as decisões do negócio.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PESSOAS -->
+
+<section class="people">
+  <div class="container people-layout">
+
+    <div class="people-copy reveal">
+      <div class="label">Nossa visão de negócio</div>
+
+      <h2>
+        O crescimento começa com <span>boas decisões.</span>
+      </h2>
+
+      <p>
+        Uma empresa não cresce apenas com números organizados. Cresce quando tem informação, planejamento e pessoas preparadas para transformar desafios em oportunidades.
+      </p>
+
+      <div class="people-stats">
+        <div class="people-stat">
+          <strong class="counter" data-target="360">0</strong>
+          <span>Visão integrada</span>
+        </div>
+        <div class="people-stat">
+          <strong class="counter" data-target="100">0</strong>
+          <span>Foco no negócio</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="people-visual reveal reveal-delay-1">
+      <figure>
+        <img
+          src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=90"
+          alt="Equipe de profissionais sorrindo e trabalhando em conjunto"
+          loading="lazy"
+          onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=90';"
+        >
+      </figure>
+      <figure>
+        <img
+          src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=800&q=90"
+          alt="Mulher profissional sorrindo"
+          loading="lazy"
+          onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=90';"
+        >
+      </figure>
+      <figure>
+        <img
+          src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=90"
+          alt="Empresário sorrindo em retrato"
+          loading="lazy"
+          onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=800&q=90';"
+        >
+      </figure>
+    </div>
+
+  </div>
+</section>
+
+<!-- FRASE -->
+
+<section class="statement">
+  <div class="container reveal">
+    <div class="label">O próximo capítulo da sua empresa</div>
+    <h2>
+      Não basta acompanhar os números.
+      É preciso <span>enxergar possibilidades.</span>
+    </h2>
+    <p>NovaCont — Contabilidade com visão de futuro.</p>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+
+<section class="differentials" id="diferenciais">
+  <div class="container">
+
+    <div class="diff-heading reveal">
+      <div>
+        <div class="label">Por que NovaCont?</div>
+        <h2 class="section-heading">Uma parceria<br><span>que faz sentido.</span></h2>
+      </div>
+      <p>
+        Uma relação contábil construída com transparência, organização e atenção ao que realmente importa para a sua empresa.
+      </p>
+    </div>
+
+    <div class="diff-grid">
+
+      <article class="diff-card reveal">
+        <div class="diff-icon">◈</div>
+        <h3>Organização e precisão</h3>
+        <p>Rotinas contábeis estruturadas e atenção às obrigações da sua empresa.</p>
+      </article>
+
+      <article class="diff-card reveal reveal-delay-1">
+        <div class="diff-icon">↗</div>
+        <h3>Informação estratégica</h3>
+        <p>Dados organizados para trazer mais clareza à gestão e às decisões.</p>
+      </article>
+
+      <article class="diff-card reveal reveal-delay-2">
+        <div class="diff-icon">◎</div>
+        <h3>Relacionamento próximo</h3>
+        <p>Comunicação clara e entendimento da realidade de cada negócio.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+
+<section class="contact" id="contato">
+
+  <div class="contact-copy reveal">
+    <div class="label">Vamos conversar?</div>
+
+    <h2>
+      Sua empresa tem planos.
+      <span>A NovaCont tem visão.</span>
+    </h2>
+
+    <p>
+      Conheça uma contabilidade que olha para o seu negócio por inteiro. Estamos prontos para conversar sobre os próximos passos da sua empresa.
+    </p>
+
+    <a href="#" class="contact-button" id="whatsappLink">
+      Entre em contato <span>↗</span>
+    </a>
+  </div>
+
+  <div class="contact-photo">
+    <img
+      src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=1300&q=90"
+      alt="Mulher empresária sorrindo em retrato profissional"
+      loading="lazy"
+      style="object-position:center 32%;"
+      onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1300&q=90';" 
+    >
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-logo">nova<span>cont.</span></div>
+    <div>Contabilidade e gestão empresarial.</div>
+    <div>© 2026 NovaCont. Todos os direitos reservados.</div>
+  </div>
+</footer>
+
+<a href="#contato" class="floating-note" aria-label="Ir para contato">↗</a>
+
+<script>
+/* FINALIZAÇÃO DA ENTRADA */
+
+window.addEventListener('load',function(){
+  setTimeout(function(){
+    document.body.classList.remove('loading');
+    const intro=document.getElementById('introScreen');
+    if(intro){
+      setTimeout(function(){
+        intro.style.display='none';
+      },1100);
+    }
+  },2200);
+});
+
+/* MENU MOBILE */
+
+const menuToggle=document.getElementById('menuToggle');
+const navLinks=document.getElementById('navLinks');
+
+menuToggle.addEventListener('click',()=>{
+  navLinks.classList.toggle('open');
+  menuToggle.textContent=navLinks.classList.contains('open')?'×':'☰';
+});
+
+document.querySelectorAll('.nav-links a').forEach(link=>{
+  link.addEventListener('click',()=>{
+    navLinks.classList.remove('open');
+    menuToggle.textContent='☰';
+  });
+});
+
+/* SERVIÇOS EXPANSÍVEIS */
+
+document.querySelectorAll('.service-button').forEach(button=>{
+  button.addEventListener('click',()=>{
+    const item=button.closest('.service-item');
+    const active=item.classList.contains('active');
+
+    document.querySelectorAll('.service-item').forEach(el=>{
+      el.classList.remove('active');
+    });
+
+    if(!active)item.classList.add('active');
+  });
+});
+
+/* ANIMAÇÃO AO ROLAR A PÁGINA */
+
+const revealObserver=new IntersectionObserver((entries,observer)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:.12});
+
+document.querySelectorAll('.reveal').forEach(el=>{
+  revealObserver.observe(el);
+});
+
+/* CONTADORES ANIMADOS */
+
+const counterObserver=new IntersectionObserver((entries,observer)=>{
+  entries.forEach(entry=>{
+    if(!entry.isIntersecting)return;
+
+    const counter=entry.target;
+    const target=Number(counter.dataset.target);
+    const duration=1500;
+    const start=performance.now();
+
+    function update(now){
+      const progress=Math.min((now-start)/duration,1);
+      const eased=1-Math.pow(1-progress,3);
+      counter.textContent=Math.round(target*eased);
+
+      if(progress<1){
+        requestAnimationFrame(update);
+      }
+      else if(target===100){
+        counter.textContent='100%';
+      }
+      else{
+        counter.textContent='360°';
+      }
+    }
+
+    requestAnimationFrame(update);
+    observer.unobserve(counter);
+  });
+},{threshold:.6});
+
+document.querySelectorAll('.counter').forEach(el=>{
+  counterObserver.observe(el);
+});
+
+/* WHATSAPP — PREENCHER COM O NÚMERO REAL */
+
+const WHATSAPP_NUMBER='';
+
+document.getElementById('whatsappLink').addEventListener('click',function(event){
+  event.preventDefault();
+
+  if(!WHATSAPP_NUMBER){
+    alert('Insira o número de WhatsApp da NovaCont no código para ativar este botão.');
+    return;
+  }
+
+  const message=encodeURIComponent('Olá! Gostaria de conhecer os serviços da NovaCont.');
+  window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+message,'_blank');
+});
+</script>
+
+</body>
+</html>
